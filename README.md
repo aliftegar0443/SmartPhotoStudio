@@ -11,44 +11,55 @@ Smart Photo Studio adalah aplikasi desktop offline berbasis Python dan PySide6 u
 - **Batch Export & Watermark** — ubah ukuran, tambahkan watermark teks atau logo, dan ekspor banyak foto ke JPG, PNG, atau WebP.
 - **System Hardware Monitor** — lihat informasi penggunaan perangkat saat aplikasi berjalan.
 
-## Menjalankan dari source code
+## Cara Download & Instalasi Mudah
+
+### Opsi 1 — Langsung Pakai (Tanpa Install Python)
+
+1. Buka [GitHub Releases](https://github.com/aliftegar0443/SmartPhotoStudio/releases).
+2. Unduh `SmartPhotoStudio-Setup-v1.0.exe`, jalankan, lalu ikuti Setup Wizard; atau unduh `SmartPhotoStudio-Windows-x64.zip`, ekstrak seluruh folder, lalu jalankan `Smart Photo Studio.exe`.
+3. Versi rilis tidak memerlukan instalasi Python. Untuk ZIP, jangan pindahkan file `.exe` terpisah dari file pendukungnya.
+
+### Opsi 2 — Via Source Code (1 Klik Otomatis)
+
+1. Klik **Code → Download ZIP** di halaman repository, lalu ekstrak.
+2. Pastikan Python 3.10 atau lebih baru tersedia di `PATH`.
+3. Klik dua kali `install.bat`. Skrip membuat `venv`, memasang dependensi, membuat shortcut Desktop, lalu menjalankan aplikasi.
+
+## Menjalankan secara manual dari source
 
 Persyaratan: Windows dan Python 3.10 atau lebih baru.
 
 ```powershell
-git clone <URL-repository> smart-photo-studio
-cd smart-photo-studio
+git clone https://github.com/aliftegar0443/SmartPhotoStudio.git
+cd SmartPhotoStudio
 python -m venv venv
 .\venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 python main.py
 ```
 
-Jika PowerShell tidak mengizinkan aktivasi environment, jalankan Python dari environment secara langsung:
+Jika PowerShell tidak mengizinkan aktivasi environment, jalankan perintah dengan interpreter virtual environment:
 
 ```powershell
 .\venv\Scripts\python.exe -m pip install -r requirements.txt
 .\venv\Scripts\python.exe main.py
 ```
 
-## Mengunduh untuk pengguna umum
-
-1. Buka bagian **Releases** pada halaman GitHub proyek.
-2. Unduh `SmartPhotoStudio-Windows-x64.zip` dan ekstrak seluruh isinya ke folder pilihan.
-3. Jalankan `Smart Photo Studio.exe` dari folder hasil ekstraksi. Jangan memindahkan `.exe` secara terpisah dari file pendukung di folder tersebut.
-
-Jika rilis menyediakan file `.exe` installer, unduh dan jalankan installer tersebut, lalu buka Smart Photo Studio dari shortcut yang dibuat. Tidak diperlukan instalasi Python untuk menggunakan versi rilis.
-
-## Membuat paket rilis Windows
-
-Pasang dependensi proyek, termasuk PyInstaller, kemudian jalankan:
+## Membangun paket rilis Windows
 
 ```powershell
-python package_release.py
+python build_release.py
 ```
 
-Skrip akan membangun aplikasi dengan PyInstaller dan membuat arsip `dist/SmartPhotoStudio-Windows-x64.zip`. Folder aplikasi `dist/Smart Photo Studio` ikut disertakan di dalam arsip.
+Skrip membangun folder aplikasi dengan PyInstaller (`--noconsole`, `--onedir`) dan membuat `dist/SmartPhotoStudio-Windows-x64.zip`.
+
+Untuk membuat ZIP dan Setup Wizard Inno Setup (`ISCC.exe` harus terpasang):
+
+```powershell
+python build_installer.py
+```
+
+Jika Inno Setup tidak ditemukan, skrip tetap menghasilkan ZIP dan menampilkan lokasinya.
 
 ## Privasi
 
