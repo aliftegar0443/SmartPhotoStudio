@@ -1,0 +1,27 @@
+# Python environments and caches
+venv/
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Private application data and local databases
+data/
+*.db
+*.sqlite
+*.sqlite3
+*.db-*
+*.sqlite-*
+
+# Build and release output
+dist/
+build/
+*.spec
+
+# Local editor and machine files
+.vscode/
+.env
+.env.*
+*.log
+Thumbs.db

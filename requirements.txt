@@ -1,0 +1,9 @@
+PySide6
+opencv-python
+Pillow
+pyinstaller
+numpy
+onnxruntime-directml
+imagehash
+send2trash
+psutil
